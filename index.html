@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رفيقي الغذائي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="img/ghidaya.jpeg">
+    <link rel="shortcut icon" href="img/ghidaya.jpeg" type="image/jpeg">
+
+    <!-- Apple -->
+    <link rel="apple-touch-icon" href="img/ghidaya.jpeg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand-mark" aria-label="شعار التطبيق">
+      <img src="img/ghidaya.jpeg" alt="شعار التطبيق">
+    </div>
+    <div class="title">رفيقي الغذائي</div>
+    <div class="sub">تطبيق تثقيف غذائي لطلبة المدرسة</div>
+  </header>
+
+  <!-- PROFILE -->
+  <section class="card active" id="tab-profile">
+    <h2 class="section-title">بياناتي الأساسية</h2>
+    <div class="grid2">
+      <div><label class="field">العمر (سنوات)</label><input type="number" id="ageYears" min="5" max="19" value="13"></div>
+      <div><label class="field">العمر (أشهر إضافية)</label><input type="number" id="ageMonths" min="0" max="11" value="0"></div>
+    </div>
+    <label class="field">الجنس</label>
+    <div class="choice-row" id="genderRow">
+      <button class="choice-btn active" data-val="male">ذكر</button>
+      <button class="choice-btn" data-val="female">أنثى</button>
+    </div>
+    <div class="grid2">
+      <div><label class="field">الطول (سم)</label><input type="number" id="height" value="155"></div>
+      <div><label class="field">الوزن (كغم)</label><input type="number" id="weight" value="45"></div>
+    </div>
+    <label class="field">مستوى النشاط البدني</label>
+    <div class="choice-row tight" id="activityRow">
+      <button class="choice-btn small" data-val="low">قليل الحركة</button>
+      <button class="choice-btn small active" data-val="mid">متوسط النشاط</button>
+      <button class="choice-btn small" data-val="high">نشط</button>
+    </div>
+  </section>
+
+  <!-- BMI -->
+  <section class="card" id="tab-bmi">
+    <h2 class="section-title" style="margin-bottom:4px;">مؤشر كتلة جسمي</h2>
+    <p style="font-size:12px; color:var(--inkSoft); margin:0 0 16px;">يُقارن حسب عمرك وجنسك، وليس بمقياس البالغين</p>
+    <div class="bmi-top">
+      <div class="ring-wrap">
+        <svg width="100" height="100" style="transform:rotate(-90deg)">
+          <circle cx="50" cy="50" r="45.5" fill="none" stroke="var(--line)" stroke-width="9"/>
+          <circle id="bmiRing" cx="50" cy="50" r="45.5" fill="none" stroke="var(--brand)" stroke-width="9" stroke-linecap="round"/>
+        </svg>
+        <div class="ring-num"><b id="bmiValue">--</b><span>BMI</span></div>
+      </div>
+      <div>
+        <div class="bmi-label" id="bmiLabel">--</div>
+        <div class="bmi-sub" id="bmiSub">--</div>
+      </div>
+    </div>
+    <div class="range-bar"><div class="range-marker" id="rangeMarker"></div></div>
+    <div class="range-legend"><span>نقص وزن</span><span>صحي</span><span>زيادة</span><span>سمنة</span></div>
+    <div class="disclaimer">هذه القيم تقديرية ومخصصة للتثقيف الغذائي، وقد تختلف الاحتياجات الفردية باختلاف الحالة الصحية والنمو. عند وجود نتيجة تستدعي المتابعة، يُنصح بمراجعة ولي الأمر أو مختص التغذية.</div>
+  </section>
+
+  <!-- NEEDS -->
+  <section class="card" id="tab-needs">
+    <h2 class="section-title" style="margin-bottom:4px;">احتياجاتي اليومية</h2>
+    <div class="kcal-big"><span id="kcalValue">--</span> <small>سعرة / يوم تقديريًا</small></div>
+    <div class="grid2" id="servingsGrid" style="margin-bottom:6px;"></div>
+    <h3 class="sub-title">المغذيات الكبرى</h3>
+    <div class="kv-grid" id="macrosGrid" style="margin-bottom:18px;"></div>
+    <h3 class="sub-title">الفيتامينات والمعادن الأهم</h3>
+    <div class="kv-grid" id="microsGrid"></div>
+  </section>
+
+  <!-- LOG -->
+  <section class="card" id="tab-log">
+    <div class="log-head">
+      <h2 class="section-title" style="margin:0;">ماذا أكلت اليوم؟</h2>
+      <button class="reset-btn" id="resetLogBtn">↺ تصفير</button>
+    </div>
+    <div class="plate-wrap"><svg id="plateWheel" viewBox="0 0 220 220" width="220" height="220"></svg></div>
+    <div class="meal-row" id="mealRow">
+      <button class="meal-btn active" data-val="breakfast">فطور</button>
+      <button class="meal-btn" data-val="lunch">غداء</button>
+      <button class="meal-btn" data-val="dinner">عشاء</button>
+      <button class="meal-btn" data-val="snack">سناك</button>
+    </div>
+    <div class="food-grid" id="foodGrid"></div>
+    <h3 class="sub-title">تقدّمي حسب المجموعات</h3>
+    <div id="progressList"></div>
+  </section>
+
+  <!-- LEARN -->
+  <section class="card" id="tab-learn">
+    <div class="quiz-head">
+      <h2 class="section-title" style="margin:0;">تعلّم وتحدَّ نفسك</h2>
+      <span class="badge-count" id="badgeCount" style="display:none;"> <span id="badgeNum">0</span></span>
+    </div>
+    <div id="quizArea">
+      <div class="quiz-counter" id="quizCounter"></div>
+      <div class="quiz-q" id="quizQ"></div>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <button class="quiz-next" id="quizNextBtn">التالي</button>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <div style="font-size:40px;"><i class="fa-solid fa-ranking-star" style="color: rgb(0, 0, 0);"></i></div>
+      <div class="score" id="quizScoreText">-- / --</div>
+      <div class="msg" id="quizMsg"></div>
+      <button class="restart-btn" id="restartQuizBtn">إعادة الاختبار</button>
+    </div>
+  </section>
+
+  <nav>
+    <button class="tab-btn active" data-tab="profile"><i class="fa-solid fa-user" style="color: rgba(0, 0, 0, 0.72);"></i>بياناتي</button>
+    <button class="tab-btn" data-tab="bmi"><i class="fa-solid fa-chart-column" style="color: rgba(0, 0, 0, 0.72);"></i>مؤشر جسمي</button>
+    <button class="tab-btn" data-tab="needs"><i class="fa-solid fa-clipboard-list" style="color: rgba(0, 0, 0, 0.72);"></i>احتياجاتي</button>
+    <button class="tab-btn" data-tab="log"><i class="fa-solid fa-utensils" style="color: rgba(0, 0, 0, 0.72);"></i>ماذا أكلت؟</button>
+    <button class="tab-btn" data-tab="learn"><i class="fa-solid fa-graduation-cap" style="color: rgba(0, 0, 0, 0.72);"></i>تعلّم</button>
+  </nav>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
